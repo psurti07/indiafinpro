@@ -3,7 +3,7 @@
 		<ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
 			<?php
 			$role = $this->session->userdata['admintype'];
-			if ($role == 0 || $role == 1) {
+			if ($role == 0 || $role == 1 || $role == 3) {
 			?>
 
 			<li id="101" class="nav-item">
@@ -120,7 +120,7 @@
 
 			<?php
 				}
-				if ($role == 0 || $role == 1 || $role == 2 ) {
+				if ($role == 0 || $role == 1 || $role == 2 || $role == 3) {
 				?>
 			<li id="125" class="nav-item">
 				<a href="<?php echo site_url('account/invoice'); ?>"><i class="la la-list-ol"></i><span
@@ -129,7 +129,7 @@
 
 			<?php
 				}
-				if ($role == 0 || $role == 1 ) {
+				if ($role == 0 || $role == 1 || $role == 3) {
 				?>
 			<li id="137" class="nav-item">
 				<a href="<?php echo site_url('account/refund'); ?>"><i class="la la-reply"></i><span
@@ -190,7 +190,7 @@
 
 				<?php
 				}
-				if ($role == 0 || $role == 1 || $role == 2 ) {
+				if ($role == 0 || $role == 1 || $role == 2 || $role == 3) {
 				?>
 			<li id="128" class="nav-item">
 				<a href="<?php echo site_url('report/gstdata'); ?>"><i class="la la-bar-chart"></i><span
@@ -203,7 +203,7 @@
 			</li>
 			<?php
 				}
-				if ($role == 0 || $role == 1 ) {
+				if ($role == 0 || $role == 1 || $role == 3) {
 				?>
 
 			<li id="138" class="nav-item">
@@ -351,6 +351,10 @@
 							class="menu-title">Important Update</span></a>
 				</li>
 
+				<?php
+				}
+				if ($role == 3 ) {
+				?>
 				<li id="106" class=" nav-item"><a href="#"><i class="la la-cog"></i><span class="menu-title">Site
 							Options</span></a>
 					<ul class="menu-content">
@@ -380,10 +384,6 @@
 					</ul>
 				</li>
 
-				<?php
-				}
-				if ($role == 0 ) {
-				?>
 				<li id="143" class="nav-item">
 					<a href="<?php echo site_url('site/stafflist'); ?>"><i class="la la-users"></i><span
 							class="menu-title">Staff List</span></a>

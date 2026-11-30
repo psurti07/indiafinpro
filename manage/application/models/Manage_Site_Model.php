@@ -594,6 +594,7 @@ Class Manage_Site_Model extends CI_Model {
 	public function getstaffmemberlist(){
 		
 		$query = $this->db->where('isDelete',0)
+			->where('role !=',3)
 				->order_by('id desc')
 				->get('administration')
 				->result();
